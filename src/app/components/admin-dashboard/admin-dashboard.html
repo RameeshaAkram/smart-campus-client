@@ -7,29 +7,39 @@
   <div class="stats">
     <h3>Unresolved Stats (Aggregation)</h3>
     <ul>
-      <li *ngFor="let stat of stats"><b>{{ stat._id }}</b>: {{ stat.count }}</li>
+      <li *ngFor="let stat of stats">
+        <b>{{ stat._id }}</b> : {{ stat.count }}
+      </li>
     </ul>
   </div>
 
   <h3>All Requests</h3>
   <table border="1" cellpadding="8" style="border-collapse: collapse; width: 100%;">
-    <tr>
-      <th>Name</th><th>Category</th><th>Description</th><th>Status</th><th>Action</th>
-    </tr>
-    <tr *ngFor="let req of requests">
-      <td>{{ req.name }}</td>
-      <td>{{ req.category }}</td>
-      <td>{{ req.description }}</td>
-      <td>{{ req.status }}</td>
-      <td>
-        <select (change)="updateStatus(req._id, $event)">
-          <option value="">Update...</option>
-          <option value="Assigned">Assigned</option>
-          <option value="In Progress">In Progress</option>
-          <option value="Resolved">Resolved</option>
-          <option value="Closed">Closed</option>
-        </select>
-      </td>
-    </tr>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let req of requests">
+        <td>{{ req.name }}</td>
+        <td>{{ req.category }}</td>
+        <td>{{ req.description }}</td>
+        <td>{{ req.status }}</td>
+        <td>
+          <select (change)="updateStatus(req._id, $event)">
+            <option value="">Update...</option>
+            <option value="Assigned">Assigned</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Closed">Closed</option>
+          </select>
+        </td>
+      </tr>
+    </tbody>
   </table>
 </div>

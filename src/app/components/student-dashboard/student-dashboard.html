@@ -6,9 +6,9 @@
 
   <div class="form-box">
     <h3>Submit New Request</h3>
-    <input [(ngModel)]="newReq.name" placeholder="Your Name">
-    <input [(ngModel)]="newReq.category" placeholder="Category (e.g. IT Support)">
-    <input [(ngModel)]="newReq.description" placeholder="Description">
+    <input [(ngModel)]="newReq.name" name="name" [ngModelOptions]="{standalone: true}" placeholder="Your Name">
+    <input [(ngModel)]="newReq.category" name="category" [ngModelOptions]="{standalone: true}" placeholder="Category (e.g. IT Support)">
+    <input [(ngModel)]="newReq.description" name="description" [ngModelOptions]="{standalone: true}" placeholder="Description">
     <button (click)="submitRequest()">Submit</button>
   </div>
 

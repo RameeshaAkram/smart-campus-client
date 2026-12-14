@@ -15,15 +15,34 @@ export class AdminDashboard implements OnInit {
   requests: any[] = [];
   stats: any[] = [];
 
-  constructor(private reqService: RequestService, private auth: AuthService, private router: Router) {}
+  constructor(private reqService: RequestService, private auth: AuthService, private router: Router) {
+    console.log('AdminDashboard Constructor called');
+  }
 
   ngOnInit() {
+    console.log('AdminDashboard OnInit called');
     this.loadData();
   }
 
   loadData() {
-    this.reqService.getRequests().subscribe(data => this.requests = data);
-    this.reqService.getStats().subscribe(data => this.stats = data);
+    const token = localStorage.getItem('token');
+    console.log('Token in AdminDashboard:', token);
+    
+    this.reqService.getRequests().subscribe({
+      next: (data) => {
+        console.log('Requests loaded:', data);
+        this.requests = data;
+      },
+      error: (err) => console.error('Requests Error:', err)
+    });
+
+    this.reqService.getStats().subscribe({
+      next: (data) => {
+        console.log('Stats loaded:', data);
+        this.stats = data;
+      },
+      error: (err) => console.error('Stats Error:', err)
+    });
   }
 
   updateStatus(id: string, event: any) {
