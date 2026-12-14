@@ -1,0 +1,22 @@
+<div class="container">
+  <div class="header">
+    <h2>Student Dashboard</h2>
+    <button (click)="logout()">Logout</button>
+  </div>
+
+  <div class="form-box">
+    <h3>Submit New Request</h3>
+    <input [(ngModel)]="newReq.name" placeholder="Your Name">
+    <input [(ngModel)]="newReq.category" placeholder="Category (e.g. IT Support)">
+    <input [(ngModel)]="newReq.description" placeholder="Description">
+    <button (click)="submitRequest()">Submit</button>
+  </div>
+
+  <h3>My Requests</h3>
+  <ul>
+    <li *ngFor="let req of requests">
+      <b>{{ req.category }}</b> - {{ req.description }}
+      <span [ngStyle]="{'color': req.status === 'Submitted' ? 'orange' : 'green'}">[{{ req.status }}]</span>
+    </li>
+  </ul>
+</div>
